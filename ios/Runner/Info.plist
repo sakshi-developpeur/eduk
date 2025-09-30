@@ -45,5 +45,13 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>This app needs access to camera to take photos for educational purposes.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>This app needs access to photo library to select images for educational purposes.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>This app may need access to microphone for video recording features.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>This app may need location access for school-related features.</string>
 </dict>
 </plist>

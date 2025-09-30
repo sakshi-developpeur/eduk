@@ -18,14 +18,14 @@ class RegisterHeader extends StatelessWidget {
           height: 120.w,
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: AppColor.secondaryGradient,
+              colors: AppColor.primaryGradient,
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             borderRadius: AppRadius.all(30),
             boxShadow: [
               BoxShadow(
-                color: AppColor.secondaryColor.withOpacity(0.3),
+                color: AppColor.primaryColor.withOpacity(0.3),
                 blurRadius: 20,
                 offset: const Offset(0, 10),
               ),

@@ -6,8 +6,8 @@ plugins {
 }
 
 android {
-    namespace = "com.example.venture_edu_pro"
-    compileSdk = 36
+    namespace = "com.ventureedupro.school"
+    compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -21,24 +21,48 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.venture_edu_pro"
+        applicationId = "com.ventureedupro.school"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        targetSdk = 35  // Required by Google Play Store (Android 15)
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        
+        // Add these to prevent crashes
+        multiDexEnabled = true
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+        }
+    }
+
+    signingConfigs {
+        create("release") {
+            storeFile = file("upload-keystore.jks")
+            storePassword = "venture@123"
+            keyAlias = "upload"
+            keyPassword = "venture@123"
+        }
     }
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = false  // Temporarily disable to avoid R8 issues
+            isShrinkResources = false
+            // proguardFiles(
+            //     getDefaultProguardFile("proguard-android-optimize.txt"),
+            //     "proguard-rules.pro"
+            // )
         }
     }
 }
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // Removed Play Core libraries as they are incompatible with SDK 34
+    // Flutter handles app updates and in-app features without these libraries
 }
